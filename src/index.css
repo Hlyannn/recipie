@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@layer base {
+  :root {
+    /* Warm cream palette */
+    --background: 40 33% 96%;
+    --foreground: 25 30% 15%;
+
+    --card: 40 40% 98%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 40 40% 98%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Rich espresso brown */
+    --primary: 25 50% 25%;
+    --primary-foreground: 40 33% 96%;
+
+    /* Warm beige */
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 25 30% 20%;
+
+    /* Muted cream */
+    --muted: 35 25% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Terracotta accent */
+    --accent: 15 65% 55%;
+    --accent-foreground: 40 33% 98%;
+
+    /* Fresh herb green */
+    --herb: 145 35% 42%;
+    --herb-foreground: 40 33% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 25 50% 25%;
+
+    --radius: 1rem;
+
+    /* Custom shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(25 30% 15% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(25 30% 15% / 0.1);
+    --shadow-hover: 0 12px 40px -12px hsl(25 30% 15% / 0.15);
+
+    /* Typography */
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 25% 92%;
+
+    --card: 25 22% 14%;
+    --card-foreground: 40 25% 92%;
+
+    --popover: 25 22% 14%;
+    --popover-foreground: 40 25% 92%;
+
+    --primary: 35 40% 75%;
+    --primary-foreground: 25 25% 10%;
+
+    --secondary: 25 18% 20%;
+    --secondary-foreground: 40 25% 90%;
+
+    --muted: 25 18% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 15 55% 60%;
+    --accent-foreground: 25 25% 10%;
+
+    --herb: 145 30% 50%;
+    --herb-foreground: 25 25% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 18% 22%;
+    --input: 25 18% 22%;
+    --ring: 35 40% 75%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .recipe-card {
+    @apply bg-card rounded-2xl overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .recipe-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .ingredient-item {
+    @apply flex items-center gap-3 py-2 border-b border-border/50 last:border-0;
+  }
+
+  .step-number {
+    @apply w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold flex-shrink-0;
+  }
+
+  .section-title {
+    @apply font-heading text-3xl md:text-4xl font-semibold tracking-tight;
+  }
+
+  .badge-category {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-herb/10 text-herb;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+}
